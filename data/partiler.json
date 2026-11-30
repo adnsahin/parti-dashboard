@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-01T00:49:20.989704",
+  "generatedAt": "2026-12-01T00:56:29.771696",
   "source": {
     "mainFile": "partiler.xlsx",
     "repairFile": "tamir.xlsx"
@@ -774,7 +774,7 @@
       "parti": "(2026) 11194",
       "stage": "AKTARMA",
       "kg": 220.0,
-      "wait": 0.25,
+      "wait": 0.2916666666666667,
       "sev": "ok",
       "firma": "FAYTEKS SUNİ DERİ VE TEKS SAN VE TİC.A.Ş",
       "order": "(2025) 284",
@@ -1272,7 +1272,7 @@
       "parti": "(2026) 11503",
       "stage": "SEVK TESLİM",
       "kg": 20.0,
-      "wait": 0.75,
+      "wait": 0.7916666666666666,
       "sev": "ok",
       "firma": "AŞANTEKS TEKSTİL SAN.VE TİC.A.Ş",
       "order": "(2026) 5",
@@ -1333,7 +1333,7 @@
       "parti": "(2026) 11506",
       "stage": "SEVK TESLİM",
       "kg": 15.0,
-      "wait": 0.75,
+      "wait": 0.7916666666666666,
       "sev": "ok",
       "firma": "AŞANTEKS TEKSTİL SAN.VE TİC.A.Ş",
       "order": "(2026) 5",
@@ -1699,9 +1699,9 @@
     {
       "id": "p73",
       "parti": "(2026) 10885",
-      "stage": "FİZİKSEL KONTROL",
+      "stage": "SEVK TESLİM",
       "kg": 260.0,
-      "wait": 0.08333333333333333,
+      "wait": 0.0,
       "sev": "ok",
       "firma": "BEA TEKSTİL VE DERİ ÜRÜNLERİ DIŞ TİC.LTD.ŞTİ.",
       "order": "(2023) 991",
@@ -1715,8 +1715,8 @@
       "blocked": "",
       "flow": "PARTİ, M.AÇMA, ŞARDON, TRAŞ 1, ÖNFİKSE 1, İNCELTME, BOYA, Y.AÇMA, FIRÇA, RAMKURUTMA, ZMPR 1, RAM FIRÇA, KK, FZK.KNT, SEVK",
       "machine": "SL250-5",
-      "lastStage": "KALİTE KONTROL",
-      "hareket": "30.11.2026 21:56",
+      "lastStage": "FİZİKSEL KONTROL",
+      "hareket": "01.12.2026 00:50",
       "repairs": []
     },
     {
@@ -2891,7 +2891,7 @@
       "flow": "PARTİ, M.AÇMA, DÖŞEME ÖNF, ŞARDON, POLISH 1, ÖN FİKSE 2, BOYA, Y.AÇMA, FIRÇA, RAMKURUTMA, HOT BLOWER, , POLISH 2, POLISH 2, KK, FZK.KNT, SEVK",
       "machine": "SL500-9",
       "lastStage": "FİZİKSEL KONTROL",
-      "hareket": "01.12.2026 00:45",
+      "hareket": "01.12.2026 00:48",
       "repairs": []
     },
     {
@@ -3006,7 +3006,7 @@
       "parti": "(2026) 11372",
       "stage": "SARIM 1",
       "kg": 180.0,
-      "wait": 0.375,
+      "wait": 0.4166666666666667,
       "sev": "ok",
       "firma": "FAYTEKS SUNİ DERİ VE TEKS SAN VE TİC.A.Ş",
       "order": "(2021) 507",
@@ -3509,7 +3509,7 @@
       "parti": "(2026) 11628",
       "stage": "ŞARDON",
       "kg": 220.0,
-      "wait": 1,
+      "wait": 2,
       "sev": "ok",
       "firma": "FAYTEKS SUNİ DERİ VE TEKS SAN VE TİC.A.Ş",
       "order": "(2026) 216",
@@ -3774,29 +3774,6 @@
     },
     {
       "id": "p152",
-      "parti": "(2026) 11683",
-      "stage": "FİZİKSEL KONTROL",
-      "kg": 35.0,
-      "wait": 0.20833333333333334,
-      "sev": "ok",
-      "firma": "METRAJ KUMAŞÇILIK TEKS.SAN.VE TİC.LTD.ŞTİ.",
-      "order": "(2026) 567",
-      "customer": "19/11/2026",
-      "fabric": "DÖŞEME  10700",
-      "recipe": "SİYAH",
-      "term": "19.12.2026",
-      "due": 18,
-      "pri": "29",
-      "inner": "",
-      "blocked": "",
-      "flow": "PARTİ, M.AÇMA, DÖŞEME ÖNF, ŞARDON, POLISH 1, ÖN FİKSE 2, KK, PARTİ, PFD AÇMA, BOYA, YUMUŞATMA, Y.AÇMA, FIRÇA, RAM APRE, POLISH 2, TRAŞ 2, SARIM 1, BRONZİNG 1, KK, FZK.KNT, SEVK",
-      "machine": "MDSL100-1",
-      "lastStage": "KALİTE KONTROL",
-      "hareket": "30.11.2026 19:05",
-      "repairs": []
-    },
-    {
-      "id": "p153",
       "parti": "(2026) 11715",
       "stage": "LAMİNASYON",
       "kg": 220.0,
@@ -3819,7 +3796,7 @@
       "repairs": []
     },
     {
-      "id": "p154",
+      "id": "p153",
       "parti": "(2026) 11717",
       "stage": "KALİTE KONTROL",
       "kg": 220.0,
@@ -3842,7 +3819,7 @@
       "repairs": []
     },
     {
-      "id": "p155",
+      "id": "p154",
       "parti": "(2026) 11720",
       "stage": "BOYAMA",
       "kg": 770.0,
@@ -3865,7 +3842,7 @@
       "repairs": []
     },
     {
-      "id": "p156",
+      "id": "p155",
       "parti": "(2026) 11733",
       "stage": "BOYAMA",
       "kg": 220.0,
@@ -3888,7 +3865,7 @@
       "repairs": []
     },
     {
-      "id": "p157",
+      "id": "p156",
       "parti": "(2026) 11743",
       "stage": "YAŞ AÇMA",
       "kg": 220.0,
@@ -3911,7 +3888,7 @@
       "repairs": []
     },
     {
-      "id": "p158",
+      "id": "p157",
       "parti": "(2026) 11744",
       "stage": "YAŞ AÇMA",
       "kg": 220.0,
@@ -3934,7 +3911,7 @@
       "repairs": []
     },
     {
-      "id": "p159",
+      "id": "p158",
       "parti": "(2026) 11809",
       "stage": "SEVK TESLİM",
       "kg": 220.0,
@@ -3957,7 +3934,7 @@
       "repairs": []
     },
     {
-      "id": "p160",
+      "id": "p159",
       "parti": "(2026) 11810",
       "stage": "SEVK TESLİM",
       "kg": 220.0,
@@ -3980,7 +3957,7 @@
       "repairs": []
     },
     {
-      "id": "p161",
+      "id": "p160",
       "parti": "(2026) 11811",
       "stage": "SEVK TESLİM",
       "kg": 220.0,
@@ -4003,7 +3980,7 @@
       "repairs": []
     },
     {
-      "id": "p162",
+      "id": "p161",
       "parti": "(2026) 11850",
       "stage": "KALİTE KONTROL",
       "kg": 240.0,
@@ -4026,7 +4003,7 @@
       "repairs": []
     },
     {
-      "id": "p163",
+      "id": "p162",
       "parti": "(2026) 11851",
       "stage": "KALİTE KONTROL",
       "kg": 240.0,
@@ -4049,7 +4026,7 @@
       "repairs": []
     },
     {
-      "id": "p164",
+      "id": "p163",
       "parti": "(2026) 11914",
       "stage": "ZIMPARA 1",
       "kg": 210.0,
@@ -4072,7 +4049,7 @@
       "repairs": []
     },
     {
-      "id": "p165",
+      "id": "p164",
       "parti": "(2026) 11953",
       "stage": "ZIMPARA 1",
       "kg": 94.0,
@@ -4095,7 +4072,7 @@
       "repairs": []
     },
     {
-      "id": "p166",
+      "id": "p165",
       "parti": "(2026) 12017",
       "stage": "KALİTE KONTROL",
       "kg": 220.0,
@@ -4118,7 +4095,7 @@
       "repairs": []
     },
     {
-      "id": "p167",
+      "id": "p166",
       "parti": "(2026) 11787",
       "stage": "KALİTE KONTROL",
       "kg": 220.0,
@@ -4141,7 +4118,7 @@
       "repairs": []
     },
     {
-      "id": "p168",
+      "id": "p167",
       "parti": "(2026) 11920",
       "stage": "LAMİNASYON",
       "kg": 220.0,
@@ -4164,11 +4141,11 @@
       "repairs": []
     },
     {
-      "id": "p169",
+      "id": "p168",
       "parti": "(2026) 11130",
       "stage": "RAM FENOLK",
       "kg": 440.0,
-      "wait": 0.4166666666666667,
+      "wait": 0.0,
       "sev": "ok",
       "firma": "FAYTEKS SUNİ DERİ VE TEKS SAN VE TİC.A.Ş",
       "order": "(2026) 32",
@@ -4183,11 +4160,11 @@
       "flow": "PARTİ, M.AÇMA, ZMPR 1, BOYA, Y.AÇMA, FIRÇA, RAMKURUTMA, RAM FENOLK, SARIM 1, BRONZİNG 1, RAM APRE, SARIM 1, LAMİNASYON, KK, FZK.KNT, SEVK",
       "machine": "SL500-8",
       "lastStage": "RAM KURUTMA",
-      "hareket": "30.11.2026 13:57",
+      "hareket": "01.12.2026 00:53",
       "repairs": []
     },
     {
-      "id": "p170",
+      "id": "p169",
       "parti": "(2026) 11131",
       "stage": "PFD AÇMA",
       "kg": 440.0,
@@ -4210,7 +4187,7 @@
       "repairs": []
     },
     {
-      "id": "p171",
+      "id": "p170",
       "parti": "(2026) 11204",
       "stage": "BRONZİNG 1",
       "kg": 440.0,
@@ -4233,7 +4210,7 @@
       "repairs": []
     },
     {
-      "id": "p172",
+      "id": "p171",
       "parti": "(2026) 11348",
       "stage": "PARTİLEME",
       "kg": 440.0,
@@ -4256,7 +4233,7 @@
       "repairs": []
     },
     {
-      "id": "p173",
+      "id": "p172",
       "parti": "(2026) 11349",
       "stage": "PFD AÇMA",
       "kg": 440.0,
@@ -4279,7 +4256,7 @@
       "repairs": []
     },
     {
-      "id": "p174",
+      "id": "p173",
       "parti": "(2026) 11350",
       "stage": "LAMİNASYON",
       "kg": 220.0,
@@ -4302,7 +4279,7 @@
       "repairs": []
     },
     {
-      "id": "p175",
+      "id": "p174",
       "parti": "(2026) 11422",
       "stage": "KALİTE KONTROL",
       "kg": 220.0,
@@ -4325,7 +4302,7 @@
       "repairs": []
     },
     {
-      "id": "p176",
+      "id": "p175",
       "parti": "(2026) 11425",
       "stage": "RAM FENOLK",
       "kg": 440.0,
@@ -4348,7 +4325,7 @@
       "repairs": []
     },
     {
-      "id": "p177",
+      "id": "p176",
       "parti": "(2026) 11526",
       "stage": "BRONZİNG 1",
       "kg": 440.0,
@@ -4371,7 +4348,7 @@
       "repairs": []
     },
     {
-      "id": "p178",
+      "id": "p177",
       "parti": "(2026) 11530",
       "stage": "RAM FENOLK",
       "kg": 440.0,
@@ -4394,7 +4371,7 @@
       "repairs": []
     },
     {
-      "id": "p179",
+      "id": "p178",
       "parti": "(2026) 11534",
       "stage": "AKTARMA",
       "kg": 440.0,
@@ -4417,7 +4394,7 @@
       "repairs": []
     },
     {
-      "id": "p180",
+      "id": "p179",
       "parti": "(2026) 11535",
       "stage": "PFD AÇMA",
       "kg": 440.0,
@@ -4440,7 +4417,7 @@
       "repairs": []
     },
     {
-      "id": "p181",
+      "id": "p180",
       "parti": "(2026) 11536",
       "stage": "BRONZİNG 1",
       "kg": 440.0,
@@ -4463,7 +4440,7 @@
       "repairs": []
     },
     {
-      "id": "p182",
+      "id": "p181",
       "parti": "(2026) 11609",
       "stage": "BOYAMA",
       "kg": 440.0,
@@ -4486,11 +4463,11 @@
       "repairs": []
     },
     {
-      "id": "p183",
+      "id": "p182",
       "parti": "(2026) 11610",
-      "stage": "SARIM 1",
+      "stage": "BRONZİNG 1",
       "kg": 440.0,
-      "wait": 0.3333333333333333,
+      "wait": 0.0,
       "sev": "ok",
       "firma": "FAYTEKS SUNİ DERİ VE TEKS SAN VE TİC.A.Ş",
       "order": "(2026) 32",
@@ -4504,12 +4481,12 @@
       "blocked": "",
       "flow": "PARTİ, M.AÇMA, ZMPR 1, BOYA, Y.AÇMA, FIRÇA, RAMKURUTMA, RAM FENOLK, SARIM 1, BRONZİNG 1, RAM APRE, SARIM 1, LAMİNASYON, KK, FZK.KNT, SEVK",
       "machine": "SL500-7",
-      "lastStage": "RAM FENOLK",
-      "hareket": "30.11.2026 16:41",
+      "lastStage": "SARIM 1",
+      "hareket": "01.12.2026 00:49",
       "repairs": []
     },
     {
-      "id": "p184",
+      "id": "p183",
       "parti": "(2026) 11611",
       "stage": "FIRÇA",
       "kg": 440.0,
@@ -4532,7 +4509,7 @@
       "repairs": []
     },
     {
-      "id": "p185",
+      "id": "p184",
       "parti": "(2026) 11612",
       "stage": "BOYAMA",
       "kg": 440.0,
@@ -4552,6 +4529,29 @@
       "machine": "SL500-7",
       "lastStage": "ZIMPARA 1",
       "hareket": "22.11.2026 21:49",
+      "repairs": []
+    },
+    {
+      "id": "p185",
+      "parti": "(2026) 11613",
+      "stage": "RAM KURUTMA",
+      "kg": 440.0,
+      "wait": 0.0,
+      "sev": "ok",
+      "firma": "FAYTEKS SUNİ DERİ VE TEKS SAN VE TİC.A.Ş",
+      "order": "(2025) 466",
+      "customer": "İSTİKBAL.FSA_3011_26/11/2026",
+      "fabric": "DWB010517",
+      "recipe": "101",
+      "term": "26.11.2027",
+      "due": 360,
+      "pri": "29",
+      "inner": "",
+      "blocked": "",
+      "flow": "PARTİ, M.AÇMA, ZMPR 1, BOYA, Y.AÇMA, FIRÇA, RAMKURUTMA, RAM FENOLK, RAM APRE, SARIM 1, LAMİNASYON, KK, FZK.KNT, SEVK",
+      "machine": "SL500-8",
+      "lastStage": "FIRÇA",
+      "hareket": "01.12.2026 00:46",
       "repairs": []
     },
     {
@@ -4950,7 +4950,7 @@
       "parti": "(2026) 11940",
       "stage": "KALİTE KONTROL",
       "kg": 440.0,
-      "wait": 3,
+      "wait": 4,
       "sev": "ok",
       "firma": "FAYTEKS SUNİ DERİ VE TEKS SAN VE TİC.A.Ş",
       "order": "(2025) 284",
@@ -5175,9 +5175,9 @@
     {
       "id": "p212",
       "parti": "(2026) 12147",
-      "stage": "FİZİKSEL KONTROL",
+      "stage": "SEVK TESLİM",
       "kg": 190.2,
-      "wait": 0.041666666666666664,
+      "wait": 0.0,
       "sev": "ok",
       "firma": "HEFA SUNİ DERİ",
       "order": "(2026) 557",
@@ -5191,8 +5191,8 @@
       "blocked": "",
       "flow": "PARTİ, M.AÇMA, ÖNFİKSE 1, KK, FZK.KNT, SEVK",
       "machine": "",
-      "lastStage": "KALİTE KONTROL",
-      "hareket": "30.11.2026 22:48",
+      "lastStage": "FİZİKSEL KONTROL",
+      "hareket": "01.12.2026 00:51",
       "repairs": []
     },
     {
@@ -5537,7 +5537,7 @@
       "parti": "(2026) 11922",
       "stage": "SEVK TESLİM",
       "kg": 375.0,
-      "wait": 0.9166666666666666,
+      "wait": 0.9583333333333334,
       "sev": "ok",
       "firma": "ŞAHİNLER SUNİ DERİ SANAYİ VE TİC A.Ş",
       "order": "(2021) 15086",
@@ -5606,7 +5606,7 @@
       "parti": "(2026) 12181",
       "stage": "ÖN FİKSE 1",
       "kg": 400.0,
-      "wait": 0.125,
+      "wait": 0.16666666666666666,
       "sev": "ok",
       "firma": "HEFA SUNİ DERİ",
       "order": "(2025) 442",
@@ -6112,7 +6112,7 @@
       "parti": "(2026) 11931",
       "stage": "KALİTE KONTROL",
       "kg": 480.0,
-      "wait": 0.20833333333333334,
+      "wait": 0.25,
       "sev": "ok",
       "firma": "MOKASİNİ AYAKKABI SAN.VE TİC.LTD.ŞTİ.",
       "order": "(2026) 591",
@@ -9613,7 +9613,7 @@
       "parti": "(2026) 12204",
       "stage": "KALİTE KONTROL",
       "kg": 10.0,
-      "wait": 0.041666666666666664,
+      "wait": 0.08333333333333333,
       "sev": "ok",
       "firma": "FAYTEKS SUNİ DERİ VE TEKS SAN VE TİC.A.Ş",
       "order": "(2026) 560",
@@ -10043,7 +10043,7 @@
       "parti": "(2026) 12205",
       "stage": "KALİTE KONTROL",
       "kg": 10.0,
-      "wait": 0.041666666666666664,
+      "wait": 0.08333333333333333,
       "sev": "ok",
       "firma": "FAYTEKS SUNİ DERİ VE TEKS SAN VE TİC.A.Ş",
       "order": "(2026) 560",
@@ -10066,7 +10066,7 @@
       "parti": "(2026) 12206",
       "stage": "KALİTE KONTROL",
       "kg": 18.0,
-      "wait": 0.041666666666666664,
+      "wait": 0.08333333333333333,
       "sev": "ok",
       "firma": "FAYTEKS SUNİ DERİ VE TEKS SAN VE TİC.A.Ş",
       "order": "(2026) 560",
@@ -10089,7 +10089,7 @@
       "parti": "(2026) 12207",
       "stage": "KALİTE KONTROL",
       "kg": 18.0,
-      "wait": 0.041666666666666664,
+      "wait": 0.08333333333333333,
       "sev": "ok",
       "firma": "FAYTEKS SUNİ DERİ VE TEKS SAN VE TİC.A.Ş",
       "order": "(2026) 560",
@@ -10535,7 +10535,7 @@
       "parti": "(2026) 11906",
       "stage": "KALİTE KONTROL",
       "kg": 420.0,
-      "wait": 0.20833333333333334,
+      "wait": 0.25,
       "sev": "ok",
       "firma": "RIM UNITED LTD.",
       "order": "(2026) 414",
@@ -10558,7 +10558,7 @@
       "parti": "(2026) 11907",
       "stage": "KALİTE KONTROL",
       "kg": 180.0,
-      "wait": 0.20833333333333334,
+      "wait": 0.25,
       "sev": "ok",
       "firma": "RIM UNITED LTD.",
       "order": "(2026) 414",
@@ -10627,7 +10627,7 @@
       "parti": "(2026) 12005",
       "stage": "KALİTE KONTROL",
       "kg": 480.0,
-      "wait": 0.16666666666666666,
+      "wait": 0.20833333333333334,
       "sev": "ok",
       "firma": "RIM UNITED LTD.",
       "order": "(2026) 414",
@@ -10976,9 +10976,9 @@
     {
       "id": "p444",
       "parti": "(2026) 11589",
-      "stage": "TARAK",
+      "stage": "POLISH 1",
       "kg": 355.7,
-      "wait": 1,
+      "wait": 0.0,
       "sev": "ok",
       "firma": "VEFA GRUP KİMYA TEKS.SAN.İÇ.VE DIŞ.TİC.LTD.ŞTİ",
       "order": "(2025) 118",
@@ -10992,8 +10992,8 @@
       "blocked": "",
       "flow": "PARTİ, M.AÇMA, BOYA, Y.AÇMA, RAMKURUTMA, ŞARDON, TRK, POLISH 1, RAM, KK, FZK.KNT, SEVK",
       "machine": "SL500-5",
-      "lastStage": "ŞARDON",
-      "hareket": "29.11.2026 23:23",
+      "lastStage": "TARAK",
+      "hareket": "01.12.2026 00:50",
       "repairs": []
     },
     {
@@ -12557,7 +12557,7 @@
       "parti": "(2026) 12088",
       "stage": "MAL AÇMA",
       "kg": 262.0,
-      "wait": 0.3333333333333333,
+      "wait": 0.375,
       "sev": "ok",
       "firma": "BURCU JAKAR ÖRME KUMAŞÇILIK DIŞ TİC.A.Ş",
       "order": "(2026) 588",
@@ -12695,7 +12695,7 @@
       "parti": "(2026) 12097",
       "stage": "MAL AÇMA",
       "kg": 267.0,
-      "wait": 0.375,
+      "wait": 0.4166666666666667,
       "sev": "ok",
       "firma": "BURCU JAKAR ÖRME KUMAŞÇILIK DIŞ TİC.A.Ş",
       "order": "(2026) 588",
@@ -12810,7 +12810,7 @@
       "parti": "(2026) 12103",
       "stage": "MAL AÇMA",
       "kg": 265.0,
-      "wait": 0.4166666666666667,
+      "wait": 0.4583333333333333,
       "sev": "ok",
       "firma": "BURCU JAKAR ÖRME KUMAŞÇILIK DIŞ TİC.A.Ş",
       "order": "(2026) 588",
@@ -12994,7 +12994,7 @@
       "parti": "(2026) 12113",
       "stage": "MAL AÇMA",
       "kg": 395.0,
-      "wait": 0.3333333333333333,
+      "wait": 0.375,
       "sev": "ok",
       "firma": "BURCU JAKAR ÖRME KUMAŞÇILIK DIŞ TİC.A.Ş",
       "order": "(2026) 588",
@@ -13176,9 +13176,9 @@
     {
       "id": "p545",
       "parti": "(2026) 11663",
-      "stage": "FİZİKSEL KONTROL",
+      "stage": "SEVK TESLİM",
       "kg": 440.0,
-      "wait": 0.16666666666666666,
+      "wait": 0.0,
       "sev": "ok",
       "firma": "VEPOLİ TEKS.PLASTİK SAN.VE TİC.LTD.ŞTİ",
       "order": "(2026) 377",
@@ -13192,8 +13192,8 @@
       "blocked": "",
       "flow": "PARTİ, M.AÇMA, ÖNFİKSE 1, BOYA, Y.AÇMA, RAM, ŞARDON, TRAŞ 1, RAM APRE, KK, FZK.KNT, SEVK",
       "machine": "SL500-4",
-      "lastStage": "KALİTE KONTROL",
-      "hareket": "30.11.2026 20:44",
+      "lastStage": "FİZİKSEL KONTROL",
+      "hareket": "01.12.2026 00:52",
       "repairs": []
     },
     {
@@ -13429,7 +13429,7 @@
     {
       "id": "p556",
       "parti": "(2026) 11890",
-      "stage": "ŞARDON",
+      "stage": "TRAŞ 1",
       "kg": 440.0,
       "wait": 1,
       "sev": "ok",
@@ -13445,7 +13445,7 @@
       "blocked": "",
       "flow": "PARTİ, M.AÇMA, ÖNFİKSE 1, BOYA, Y.AÇMA, RAM, ŞARDON, TRAŞ 1, RAM APRE, KK, FZK.KNT, SEVK",
       "machine": "SL500-9",
-      "lastStage": "RAM",
+      "lastStage": "ŞARDON",
       "hareket": "29.11.2026 02:26",
       "repairs": []
     },
@@ -13500,7 +13500,7 @@
       "parti": "(2026) 11935",
       "stage": "TRAŞ 1",
       "kg": 440.0,
-      "wait": 0.125,
+      "wait": 0.16666666666666666,
       "sev": "ok",
       "firma": "VEPOLİ TEKS.PLASTİK SAN.VE TİC.LTD.ŞTİ",
       "order": "(2026) 377",
@@ -13774,7 +13774,7 @@
     {
       "id": "p571",
       "parti": "(2026) 12187",
-      "stage": "MAL AÇMA",
+      "stage": "ÖN FİKSE 1",
       "kg": 440.0,
       "wait": 0.375,
       "sev": "ok",
@@ -13790,7 +13790,7 @@
       "blocked": "",
       "flow": "PARTİ, M.AÇMA, ÖNFİKSE 1, BOYA, Y.AÇMA, RAM, ŞARDON, TRAŞ 1, RAM APRE, KK, FZK.KNT, SEVK",
       "machine": "",
-      "lastStage": "PARTİLEME",
+      "lastStage": "MAL AÇMA",
       "hareket": "30.11.2026 15:01",
       "repairs": []
     },
@@ -14259,7 +14259,7 @@
       "parti": "(2026) 12158",
       "stage": "DÖŞEME ÖNFİKSE 1",
       "kg": 360.0,
-      "wait": 0.125,
+      "wait": 0.16666666666666666,
       "sev": "ok",
       "firma": "AŞANTEKS TEKSTİL SAN.VE TİC.A.Ş",
       "order": "(2026) 10",
@@ -14305,7 +14305,7 @@
       "parti": "(2026) 12160",
       "stage": "DÖŞEME ÖNFİKSE 1",
       "kg": 180.0,
-      "wait": 0.25,
+      "wait": 0.2916666666666667,
       "sev": "ok",
       "firma": "AŞANTEKS TEKSTİL SAN.VE TİC.A.Ş",
       "order": "(2026) 10",
@@ -14420,7 +14420,7 @@
       "parti": "(2026) 12165",
       "stage": "DÖŞEME ÖNFİKSE 1",
       "kg": 180.0,
-      "wait": 0.3333333333333333,
+      "wait": 0.375,
       "sev": "ok",
       "firma": "AŞANTEKS TEKSTİL SAN.VE TİC.A.Ş",
       "order": "(2026) 10",
@@ -14489,7 +14489,7 @@
       "parti": "(2026) 12168",
       "stage": "DÖŞEME ÖNFİKSE 1",
       "kg": 180.0,
-      "wait": 0.2916666666666667,
+      "wait": 0.3333333333333333,
       "sev": "ok",
       "firma": "AŞANTEKS TEKSTİL SAN.VE TİC.A.Ş",
       "order": "(2026) 10",
@@ -14650,7 +14650,7 @@
       "parti": "(2026) 12040",
       "stage": "ŞARDON",
       "kg": 440.0,
-      "wait": 0.08333333333333333,
+      "wait": 0.125,
       "sev": "ok",
       "firma": "FAYTEKS SUNİ DERİ VE TEKS SAN VE TİC.A.Ş",
       "order": "(2025) 26",

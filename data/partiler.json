@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-07T08:10:23.804908",
+  "generatedAt": "2026-12-07T08:17:12.637410",
   "source": {
     "mainFile": "partiler.xlsx",
     "repairFile": "tamir.xlsx"
@@ -4522,7 +4522,7 @@
       "parti": "(2026) 11572",
       "stage": "SEVK TESLİM",
       "kg": 450.0,
-      "wait": 0.9166666666666666,
+      "wait": 0.9583333333333334,
       "sev": "ok",
       "firma": "FAYTEKS SUNİ DERİ VE TEKS SAN VE TİC.A.Ş",
       "order": "(2026) 93",
@@ -8302,7 +8302,7 @@
       "term": "27.11.2026",
       "due": -10,
       "pri": "1000",
-      "inner": "İç Tamir",
+      "inner": "",
       "blocked": "",
       "flow": "PARTİ, M.AÇMA, ÖNFİKSE 1, BOYA, Y.AÇMA, RAM, ŞARDON, RAM, RAM, KK, M.AÇMA, BOYA, Y.AÇMA, ŞARDON, RAM, RAM, KK, FZK.KNT, SEVK",
       "machine": "SL250-3",
@@ -8926,7 +8926,7 @@
     {
       "id": "p365",
       "parti": "(2026) 11803",
-      "stage": "BOYAMA",
+      "stage": "YAŞ AÇMA",
       "kg": 413.0,
       "wait": 1,
       "sev": "ok",
@@ -8942,7 +8942,7 @@
       "blocked": "",
       "flow": "PARTİ, M.AÇMA, BOYA, Y.AÇMA, RAM, KK, FZK.KNT, SEVK",
       "machine": "SL500-5",
-      "lastStage": "MAL AÇMA",
+      "lastStage": "BOYAMA",
       "hareket": "05.12.2026 11:44",
       "repairs": []
     },
@@ -9181,7 +9181,7 @@
       "parti": "(2026) 11830",
       "stage": "ÇİFT BOYAMA",
       "kg": 150.0,
-      "wait": 0.4166666666666667,
+      "wait": 0.4583333333333333,
       "sev": "ok",
       "firma": "ÇAĞLAYAN TEKSTİL + SÜLEYMAN DİZDAK",
       "order": "(2025) 624",
@@ -9470,7 +9470,7 @@
     {
       "id": "p388",
       "parti": "(2026) 12090",
-      "stage": "BOYAMA",
+      "stage": "YAŞ AÇMA",
       "kg": 387.0,
       "wait": 1,
       "sev": "ok",
@@ -9485,8 +9485,8 @@
       "inner": "",
       "blocked": "",
       "flow": "PARTİ, M.AÇMA, ÖNFİKSE 1, BOYA, Y.AÇMA, RAM, KK, FZK.KNT, SEVK",
-      "machine": "DSL500-1",
-      "lastStage": "ÖN FİKSE 1",
+      "machine": "SL500-6",
+      "lastStage": "BOYAMA",
       "hareket": "05.12.2026 12:35",
       "repairs": []
     },
@@ -10689,9 +10689,9 @@
     {
       "id": "p441",
       "parti": "(2026) 12229",
-      "stage": "FİZİKSEL KONTROL",
+      "stage": "MAL AÇMA",
       "kg": 225.0,
-      "wait": 1,
+      "wait": 0.0,
       "sev": "ok",
       "firma": "ÇINAR TEKSTİL - AHMET TAŞKIN",
       "order": "(2025) 170",
@@ -10701,12 +10701,12 @@
       "term": "17.12.2026",
       "due": 10,
       "pri": "1000",
-      "inner": "",
+      "inner": "İç Tamir",
       "blocked": "",
-      "flow": "PARTİ, M.AÇMA, ÖNFİKSE 1, BOYA, Y.AÇMA, RAM, KK, FZK.KNT, SEVK",
+      "flow": "PARTİ, M.AÇMA, ÖNFİKSE 1, BOYA, Y.AÇMA, RAM, KK, M.AÇMA, BOYA, Y.AÇMA, RAM, KK, FZK.KNT, SEVK",
       "machine": "MTS1050-1",
       "lastStage": "KALİTE KONTROL",
-      "hareket": "06.12.2026 02:11",
+      "hareket": "07.12.2026 08:12",
       "repairs": []
     },
     {
@@ -11309,6 +11309,29 @@
     },
     {
       "id": "p468",
+      "parti": "(2026) 12449",
+      "stage": "PARTİLEME",
+      "kg": 586.0,
+      "wait": 0,
+      "sev": "ok",
+      "firma": "GÖRSAN TEKSTİL SAN VE TİC LTD ŞTİ",
+      "order": "(2025) 39",
+      "customer": "07/12/2026 - 1649 - SİP",
+      "fabric": "30/1 OPENEND PAMUK POLYESTER SÜPREM KUMAŞ",
+      "recipe": "SİYAH",
+      "term": "23.12.2026",
+      "due": 16,
+      "pri": "1000",
+      "inner": "",
+      "blocked": "",
+      "flow": "PARTİ, M.AÇMA, BOYA, Y.AÇMA, RAM, KK, FZK.KNT, SEVK",
+      "machine": "",
+      "lastStage": "",
+      "hareket": "",
+      "repairs": []
+    },
+    {
+      "id": "p469",
       "parti": "(2026) 11561",
       "stage": "SEVK TESLİM",
       "kg": 360.0,
@@ -11331,7 +11354,7 @@
       "repairs": []
     },
     {
-      "id": "p469",
+      "id": "p470",
       "parti": "(2026) 11564",
       "stage": "SEVK TESLİM",
       "kg": 360.0,
@@ -11354,7 +11377,7 @@
       "repairs": []
     },
     {
-      "id": "p470",
+      "id": "p471",
       "parti": "(2026) 11608",
       "stage": "SEVK TESLİM",
       "kg": 450.0,
@@ -11377,7 +11400,7 @@
       "repairs": []
     },
     {
-      "id": "p471",
+      "id": "p472",
       "parti": "(2026) 11665",
       "stage": "SEVK TESLİM",
       "kg": 360.0,
@@ -11400,7 +11423,7 @@
       "repairs": []
     },
     {
-      "id": "p472",
+      "id": "p473",
       "parti": "(2026) 11666",
       "stage": "SEVK TESLİM",
       "kg": 360.0,
@@ -11423,7 +11446,7 @@
       "repairs": []
     },
     {
-      "id": "p473",
+      "id": "p474",
       "parti": "(2026) 11706",
       "stage": "SEVK TESLİM",
       "kg": 300.0,
@@ -11446,7 +11469,7 @@
       "repairs": []
     },
     {
-      "id": "p474",
+      "id": "p475",
       "parti": "(2026) 11798",
       "stage": "SEVK TESLİM",
       "kg": 360.0,
@@ -11469,7 +11492,7 @@
       "repairs": []
     },
     {
-      "id": "p475",
+      "id": "p476",
       "parti": "(2026) 11799",
       "stage": "SEVK TESLİM",
       "kg": 450.0,
@@ -11492,7 +11515,7 @@
       "repairs": []
     },
     {
-      "id": "p476",
+      "id": "p477",
       "parti": "(2026) 11846",
       "stage": "MAL AÇMA",
       "kg": 360.0,
@@ -11515,7 +11538,7 @@
       "repairs": []
     },
     {
-      "id": "p477",
+      "id": "p478",
       "parti": "(2026) 11847",
       "stage": "SEVK TESLİM",
       "kg": 360.0,
@@ -11538,7 +11561,7 @@
       "repairs": []
     },
     {
-      "id": "p478",
+      "id": "p479",
       "parti": "(2026) 11979",
       "stage": "SEVK TESLİM",
       "kg": 450.0,
@@ -11561,7 +11584,7 @@
       "repairs": []
     },
     {
-      "id": "p479",
+      "id": "p480",
       "parti": "(2026) 11980",
       "stage": "MAL AÇMA",
       "kg": 450.0,
@@ -11584,7 +11607,7 @@
       "repairs": []
     },
     {
-      "id": "p480",
+      "id": "p481",
       "parti": "(2026) 11982",
       "stage": "SEVK TESLİM",
       "kg": 300.0,
@@ -11607,7 +11630,7 @@
       "repairs": []
     },
     {
-      "id": "p481",
+      "id": "p482",
       "parti": "(2026) 12047",
       "stage": "SEVK TESLİM",
       "kg": 420.0,
@@ -11630,7 +11653,7 @@
       "repairs": []
     },
     {
-      "id": "p482",
+      "id": "p483",
       "parti": "(2026) 12137",
       "stage": "SEVK TESLİM",
       "kg": 390.0,
@@ -11653,7 +11676,7 @@
       "repairs": []
     },
     {
-      "id": "p483",
+      "id": "p484",
       "parti": "(2026) 12185",
       "stage": "MAL AÇMA",
       "kg": 240.0,
@@ -11676,7 +11699,7 @@
       "repairs": []
     },
     {
-      "id": "p484",
+      "id": "p485",
       "parti": "(2026) 12227",
       "stage": "İNCELTME",
       "kg": 517.0,
@@ -11699,7 +11722,7 @@
       "repairs": []
     },
     {
-      "id": "p485",
+      "id": "p486",
       "parti": "(2026) 12228",
       "stage": "BOYAMA",
       "kg": 524.0,
@@ -11722,7 +11745,7 @@
       "repairs": []
     },
     {
-      "id": "p486",
+      "id": "p487",
       "parti": "(2026) 12230",
       "stage": "İNCELTME",
       "kg": 520.0,
@@ -11745,7 +11768,7 @@
       "repairs": []
     },
     {
-      "id": "p487",
+      "id": "p488",
       "parti": "(2026) 12232",
       "stage": "YAŞ AÇMA",
       "kg": 560.0,
@@ -11768,7 +11791,7 @@
       "repairs": []
     },
     {
-      "id": "p488",
+      "id": "p489",
       "parti": "(2026) 12233",
       "stage": "İNCELTME",
       "kg": 262.0,
@@ -11791,7 +11814,7 @@
       "repairs": []
     },
     {
-      "id": "p489",
+      "id": "p490",
       "parti": "(2026) 12236",
       "stage": "KALİTE KONTROL",
       "kg": 180.0,
@@ -11814,7 +11837,7 @@
       "repairs": []
     },
     {
-      "id": "p490",
+      "id": "p491",
       "parti": "(2026) 12237",
       "stage": "LAMİNASYON",
       "kg": 180.0,
@@ -11837,11 +11860,11 @@
       "repairs": []
     },
     {
-      "id": "p491",
+      "id": "p492",
       "parti": "(2026) 12238",
       "stage": "LAMİNASYON",
       "kg": 180.0,
-      "wait": 0.75,
+      "wait": 0.7916666666666666,
       "sev": "ok",
       "firma": "FAYTEKS SUNİ DERİ VE TEKS SAN VE TİC.A.Ş",
       "order": "(2023) 1367",
@@ -11860,11 +11883,11 @@
       "repairs": []
     },
     {
-      "id": "p492",
+      "id": "p493",
       "parti": "(2026) 12239",
       "stage": "SARIM 1",
       "kg": 360.0,
-      "wait": 0.875,
+      "wait": 0.9166666666666666,
       "sev": "ok",
       "firma": "FAYTEKS SUNİ DERİ VE TEKS SAN VE TİC.A.Ş",
       "order": "(2023) 1367",
@@ -11883,7 +11906,7 @@
       "repairs": []
     },
     {
-      "id": "p493",
+      "id": "p494",
       "parti": "(2026) 12240",
       "stage": "LAMİNASYON",
       "kg": 180.0,
@@ -11906,7 +11929,7 @@
       "repairs": []
     },
     {
-      "id": "p494",
+      "id": "p495",
       "parti": "(2026) 12241",
       "stage": "SARIM 1",
       "kg": 360.0,
@@ -11929,7 +11952,7 @@
       "repairs": []
     },
     {
-      "id": "p495",
+      "id": "p496",
       "parti": "(2026) 12242",
       "stage": "POLISH 2",
       "kg": 360.0,
@@ -11952,7 +11975,7 @@
       "repairs": []
     },
     {
-      "id": "p496",
+      "id": "p497",
       "parti": "(2026) 12268",
       "stage": "MAL AÇMA",
       "kg": 390.0,
@@ -11975,7 +11998,7 @@
       "repairs": []
     },
     {
-      "id": "p497",
+      "id": "p498",
       "parti": "(2026) 12269",
       "stage": "MAL AÇMA",
       "kg": 390.0,
@@ -11998,7 +12021,7 @@
       "repairs": []
     },
     {
-      "id": "p498",
+      "id": "p499",
       "parti": "(2026) 12295",
       "stage": "KALİTE KONTROL",
       "kg": 180.0,
@@ -12021,7 +12044,7 @@
       "repairs": []
     },
     {
-      "id": "p499",
+      "id": "p500",
       "parti": "(2026) 12296",
       "stage": "POLISH 2",
       "kg": 180.0,
@@ -12044,7 +12067,7 @@
       "repairs": []
     },
     {
-      "id": "p500",
+      "id": "p501",
       "parti": "(2026) 12298",
       "stage": "BOYAMA",
       "kg": 360.0,
@@ -12067,7 +12090,7 @@
       "repairs": []
     },
     {
-      "id": "p501",
+      "id": "p502",
       "parti": "(2026) 12299",
       "stage": "LAMİNASYON",
       "kg": 360.0,
@@ -12090,7 +12113,7 @@
       "repairs": []
     },
     {
-      "id": "p502",
+      "id": "p503",
       "parti": "(2026) 12300",
       "stage": "MAL AÇMA",
       "kg": 200.0,
@@ -12113,7 +12136,7 @@
       "repairs": []
     },
     {
-      "id": "p503",
+      "id": "p504",
       "parti": "(2026) 12313",
       "stage": "PARTİLEME",
       "kg": 440.0,
@@ -12136,7 +12159,7 @@
       "repairs": []
     },
     {
-      "id": "p504",
+      "id": "p505",
       "parti": "(2026) 12314",
       "stage": "PARTİLEME",
       "kg": 440.0,
@@ -12159,7 +12182,7 @@
       "repairs": []
     },
     {
-      "id": "p505",
+      "id": "p506",
       "parti": "(2026) 12315",
       "stage": "PARTİLEME",
       "kg": 440.0,
@@ -12182,7 +12205,7 @@
       "repairs": []
     },
     {
-      "id": "p506",
+      "id": "p507",
       "parti": "(2026) 12317",
       "stage": "KALİTE KONTROL",
       "kg": 360.0,
@@ -12205,7 +12228,7 @@
       "repairs": []
     },
     {
-      "id": "p507",
+      "id": "p508",
       "parti": "(2026) 12318",
       "stage": "LAMİNASYON",
       "kg": 180.0,
@@ -12228,7 +12251,7 @@
       "repairs": []
     },
     {
-      "id": "p508",
+      "id": "p509",
       "parti": "(2026) 12319",
       "stage": "LAMİNASYON",
       "kg": 180.0,
@@ -12251,7 +12274,7 @@
       "repairs": []
     },
     {
-      "id": "p509",
+      "id": "p510",
       "parti": "(2026) 12320",
       "stage": "POLISH 2",
       "kg": 180.0,
@@ -12274,7 +12297,7 @@
       "repairs": []
     },
     {
-      "id": "p510",
+      "id": "p511",
       "parti": "(2026) 12321",
       "stage": "MAL AÇMA",
       "kg": 180.0,
@@ -12297,7 +12320,7 @@
       "repairs": []
     },
     {
-      "id": "p511",
+      "id": "p512",
       "parti": "(2026) 12347",
       "stage": "BOYAMA",
       "kg": 220.0,
@@ -12320,7 +12343,7 @@
       "repairs": []
     },
     {
-      "id": "p512",
+      "id": "p513",
       "parti": "(2026) 12348",
       "stage": "PFD AÇMA",
       "kg": 220.0,
@@ -12343,7 +12366,7 @@
       "repairs": []
     },
     {
-      "id": "p513",
+      "id": "p514",
       "parti": "(2026) 12352",
       "stage": "PFD AÇMA",
       "kg": 220.0,
@@ -12366,7 +12389,7 @@
       "repairs": []
     },
     {
-      "id": "p514",
+      "id": "p515",
       "parti": "(2026) 12355",
       "stage": "ÖN FİKSE 1",
       "kg": 273.0,
@@ -12389,7 +12412,7 @@
       "repairs": []
     },
     {
-      "id": "p515",
+      "id": "p516",
       "parti": "(2026) 12356",
       "stage": "PFD AÇMA",
       "kg": 220.0,
@@ -12412,7 +12435,7 @@
       "repairs": []
     },
     {
-      "id": "p516",
+      "id": "p517",
       "parti": "(2026) 12364",
       "stage": "KALİTE KONTROL",
       "kg": 220.0,
@@ -12435,7 +12458,7 @@
       "repairs": []
     },
     {
-      "id": "p517",
+      "id": "p518",
       "parti": "(2026) 12365",
       "stage": "KALİTE KONTROL",
       "kg": 220.0,
@@ -12458,7 +12481,7 @@
       "repairs": []
     },
     {
-      "id": "p518",
+      "id": "p519",
       "parti": "(2026) 12367",
       "stage": "PFD AÇMA",
       "kg": 220.0,
@@ -12481,7 +12504,7 @@
       "repairs": []
     },
     {
-      "id": "p519",
+      "id": "p520",
       "parti": "(2026) 12368",
       "stage": "YIKAMA",
       "kg": 980.0,
@@ -12504,7 +12527,7 @@
       "repairs": []
     },
     {
-      "id": "p520",
+      "id": "p521",
       "parti": "(2026) 12373",
       "stage": "PFD AÇMA",
       "kg": 220.0,
@@ -12527,7 +12550,7 @@
       "repairs": []
     },
     {
-      "id": "p521",
+      "id": "p522",
       "parti": "(2026) 12374",
       "stage": "POLISH 1",
       "kg": 440.0,
@@ -12550,7 +12573,7 @@
       "repairs": []
     },
     {
-      "id": "p522",
+      "id": "p523",
       "parti": "(2026) 12375",
       "stage": "POLISH 1",
       "kg": 220.0,
@@ -12573,7 +12596,7 @@
       "repairs": []
     },
     {
-      "id": "p523",
+      "id": "p524",
       "parti": "(2026) 12387",
       "stage": "KALİTE KONTROL",
       "kg": 360.0,
@@ -12596,7 +12619,7 @@
       "repairs": []
     },
     {
-      "id": "p524",
+      "id": "p525",
       "parti": "(2026) 12388",
       "stage": "KALİTE KONTROL",
       "kg": 360.0,
@@ -12619,7 +12642,7 @@
       "repairs": []
     },
     {
-      "id": "p525",
+      "id": "p526",
       "parti": "(2026) 12389",
       "stage": "KALİTE KONTROL",
       "kg": 180.0,
@@ -12642,7 +12665,7 @@
       "repairs": []
     },
     {
-      "id": "p526",
+      "id": "p527",
       "parti": "(2026) 12390",
       "stage": "KALİTE KONTROL",
       "kg": 180.0,
@@ -12665,7 +12688,7 @@
       "repairs": []
     },
     {
-      "id": "p527",
+      "id": "p528",
       "parti": "(2026) 12391",
       "stage": "KALİTE KONTROL",
       "kg": 180.0,
@@ -12688,7 +12711,7 @@
       "repairs": []
     },
     {
-      "id": "p528",
+      "id": "p529",
       "parti": "(2026) 12392",
       "stage": "KALİTE KONTROL",
       "kg": 180.0,
@@ -12711,7 +12734,7 @@
       "repairs": []
     },
     {
-      "id": "p529",
+      "id": "p530",
       "parti": "(2026) 12393",
       "stage": "KALİTE KONTROL",
       "kg": 360.0,
@@ -12734,7 +12757,7 @@
       "repairs": []
     },
     {
-      "id": "p530",
+      "id": "p531",
       "parti": "(2026) 12405",
       "stage": "BOYAMA",
       "kg": 770.0,
@@ -12757,7 +12780,7 @@
       "repairs": []
     },
     {
-      "id": "p531",
+      "id": "p532",
       "parti": "(2026) 12406",
       "stage": "BOYAMA",
       "kg": 770.0,
@@ -12780,7 +12803,7 @@
       "repairs": []
     },
     {
-      "id": "p532",
+      "id": "p533",
       "parti": "(2026) 12414",
       "stage": "MAL AÇMA",
       "kg": 200.0,
@@ -12803,7 +12826,7 @@
       "repairs": []
     },
     {
-      "id": "p533",
+      "id": "p534",
       "parti": "(2026) 12415",
       "stage": "MAL AÇMA",
       "kg": 480.0,
@@ -12826,7 +12849,7 @@
       "repairs": []
     },
     {
-      "id": "p534",
+      "id": "p535",
       "parti": "(2026) 12416",
       "stage": "MAL AÇMA",
       "kg": 990.0,
@@ -12849,7 +12872,7 @@
       "repairs": []
     },
     {
-      "id": "p536",
+      "id": "p537",
       "parti": "(2026) 12444",
       "stage": "RAM",
       "kg": 1641.0,
@@ -12872,7 +12895,7 @@
       "repairs": []
     },
     {
-      "id": "p537",
+      "id": "p538",
       "parti": "(2026) 12445",
       "stage": "ŞARDON",
       "kg": 287.0,
@@ -12895,7 +12918,7 @@
       "repairs": []
     },
     {
-      "id": "p538",
+      "id": "p539",
       "parti": "(2026) 12386",
       "stage": "TERS ÇEVİRME(MAL AÇMA)",
       "kg": 584.0,
@@ -12918,7 +12941,7 @@
       "repairs": []
     },
     {
-      "id": "p539",
+      "id": "p540",
       "parti": "(2026) 10301",
       "stage": "KALİTE KONTROL",
       "kg": 1100.0,
@@ -12941,7 +12964,7 @@
       "repairs": []
     },
     {
-      "id": "p540",
+      "id": "p541",
       "parti": "(2026) 10666",
       "stage": "KALİTE KONTROL",
       "kg": 1144.0,
@@ -12964,7 +12987,7 @@
       "repairs": []
     },
     {
-      "id": "p541",
+      "id": "p542",
       "parti": "(2026) 10667",
       "stage": "KALİTE KONTROL",
       "kg": 681.0,
@@ -12987,7 +13010,7 @@
       "repairs": []
     },
     {
-      "id": "p542",
+      "id": "p543",
       "parti": "(2026) 10707",
       "stage": "ALTBEZ LAMİNASYON",
       "kg": 348.0,
@@ -13010,7 +13033,7 @@
       "repairs": []
     },
     {
-      "id": "p543",
+      "id": "p544",
       "parti": "(2026) 10914",
       "stage": "KALİTE KONTROL",
       "kg": 702.0,
@@ -13033,7 +13056,7 @@
       "repairs": []
     },
     {
-      "id": "p544",
+      "id": "p545",
       "parti": "(2026) 11177",
       "stage": "ALTBEZ LAMİNASYON",
       "kg": 57.0,
@@ -13056,7 +13079,7 @@
       "repairs": []
     },
     {
-      "id": "p545",
+      "id": "p546",
       "parti": "(2026) 11619",
       "stage": "KALİTE KONTROL",
       "kg": 660.0,
@@ -13079,7 +13102,7 @@
       "repairs": []
     },
     {
-      "id": "p546",
+      "id": "p547",
       "parti": "(2026) 11948",
       "stage": "RAM APRE",
       "kg": 770.0,
@@ -13102,7 +13125,7 @@
       "repairs": []
     },
     {
-      "id": "p547",
+      "id": "p548",
       "parti": "(2026) 12430",
       "stage": "MAL AÇMA",
       "kg": 1210.0,
@@ -13125,7 +13148,7 @@
       "repairs": []
     },
     {
-      "id": "p548",
+      "id": "p549",
       "parti": "(2026) 12246",
       "stage": "KALİTE KONTROL",
       "kg": 220.0,
@@ -13148,7 +13171,7 @@
       "repairs": []
     },
     {
-      "id": "p549",
+      "id": "p550",
       "parti": "(2026) 12248",
       "stage": "AKTARMA",
       "kg": 440.0,
@@ -13171,7 +13194,7 @@
       "repairs": []
     },
     {
-      "id": "p550",
+      "id": "p551",
       "parti": "(2026) 12249",
       "stage": "KALİTE KONTROL",
       "kg": 440.0,
@@ -13194,7 +13217,7 @@
       "repairs": []
     },
     {
-      "id": "p551",
+      "id": "p552",
       "parti": "(2026) 12250",
       "stage": "KALİTE KONTROL",
       "kg": 440.0,
@@ -13217,7 +13240,7 @@
       "repairs": []
     },
     {
-      "id": "p552",
+      "id": "p553",
       "parti": "(2026) 12252",
       "stage": "KALİTE KONTROL",
       "kg": 440.0,
@@ -13240,7 +13263,7 @@
       "repairs": []
     },
     {
-      "id": "p553",
+      "id": "p554",
       "parti": "(2026) 12256",
       "stage": "KALİTE KONTROL",
       "kg": 440.0,
@@ -13263,7 +13286,7 @@
       "repairs": []
     },
     {
-      "id": "p554",
+      "id": "p555",
       "parti": "(2026) 12270",
       "stage": "BOYAMA",
       "kg": 440.0,
@@ -13286,7 +13309,7 @@
       "repairs": []
     },
     {
-      "id": "p555",
+      "id": "p556",
       "parti": "(2026) 12338",
       "stage": "KALİTE KONTROL",
       "kg": 220.0,
@@ -13309,7 +13332,7 @@
       "repairs": []
     },
     {
-      "id": "p556",
+      "id": "p557",
       "parti": "(2026) 12339",
       "stage": "AKTARMA",
       "kg": 440.0,

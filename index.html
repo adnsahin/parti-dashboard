@@ -4422,7 +4422,10 @@ function hmA4Layout(root,cols,mode){
         root.x=(x-3.0-root.w)/2;root.y=-root.h-1.6;root.busY=-0.8;root.qk=true;
     }else if(mode[0]==='g'&&kids.length>1){
         // sütunlu ağaç: dallar sırası bozulmadan k sütuna (yükseklikleri dengeli) bölünür; kök üstte, sütunlara dikey omurga
-        const k=Math.min(+mode.slice(1),kids.length),cols_=hmA4Partition(kids.map(c=>c.sh+HM_A4_GB),k).map(r=>kids.slice(r[0],r[1]));
+        const k=Math.min(+mode.slice(1),kids.length),part=(a,n)=>hmA4Partition(a.map(c=>c.sh+HM_A4_GB),n).map(r=>a.slice(r[0],r[1]));
+        const sL=kids.filter(c=>c.sideHint==='L'),sR=kids.filter(c=>c.sideHint==='R');let cols_;
+        if(sL.length&&sR.length&&k>=2){const h=a=>a.reduce((x,c)=>x+c.sh+HM_A4_GB,0),kL=Math.max(1,Math.min(k-1,sL.length,Math.round(k*h(sL)/(h(sL)+h(sR)))));cols_=part(sL,kL).concat(part(sR,Math.max(1,Math.min(sR.length,k-kL))))}
+        else cols_=part(kids,k);
         let x=0;root.gc=[];
         cols_.forEach(arr=>{const st=hmA4Stack(arr,HM_A4_GB);arr.forEach((c,i)=>hmA4Place(c,x+0.9,st.ys[i],1));root.gc.push({sx:x+0.3,y2:arr[arr.length-1].y+arr[arr.length-1].h/2});x+=Math.max(...arr.map(c=>c.sw))+0.9+2.2});
         const W=x-2.2;root.x=(W-root.w)/2;root.y=-root.h-1.6;root.busY=-0.8;
@@ -6432,7 +6435,11 @@ function lbMindSrc(K,cards){
         const sc=heatmapColorScale('kg',Math.max(...rows.map(r=>r.value))||1);
         const sub=lv[li]==='firma'&&lv.indexOf('musteri')<0;
         const lok=!!lbMindDim(K,lv[li]).longOk;
-        return rows.map(r=>({sideHint:K==='sel'&&li===0?lbSelSide(r.cards):undefined,longOk:lok,name:r.name,count:r.count,kg:r.kg,heat:lv[li]==='makine'?(LB_MACH_C[r.name]||'#78909C'):lv[li]==='kat'?srKatColor(r.name):sc(r.value),mk:K==='sel'?hmA4Marks(r.cards):null,children:sub&&left>1?custSplit(r.cards,L=>build(L,li+1,left-1),sc,K==='sel'):build(r.cards,li+1,left-1)}))};
+        const nowSplit=cs=>{const m=new Map();cs.forEach(k=>{const n=cardCurrentStage(k)||'Bilinmeyen';if(!m.has(n))m.set(n,[]);m.get(n).push(k)});
+            return [...m.entries()].map(([n,l])=>({n,l,kg:l.reduce((a,k)=>a+num(k.kilo),0)})).sort((a,b)=>b.kg-a.kg)
+                .map(x=>({name:'📍 '+x.n,count:x.l.length,kg:x.kg,heat:sc(x.kg),mk:hmA4Marks(x.l),children:build(x.l,li+1,left-1)}))};
+        return rows.map(r=>({sideHint:K==='sel'&&li===0?lbSelSide(r.cards):undefined,longOk:lok,name:r.name,count:r.count,kg:r.kg,heat:lv[li]==='makine'?(LB_MACH_C[r.name]||'#78909C'):lv[li]==='kat'?srKatColor(r.name):sc(r.value),mk:K==='sel'?hmA4Marks(r.cards):null,
+            children:K==='sel'&&lv[li]==='asama'&&/Gelecek$/i.test(r.name)&&left>1?nowSplit(r.cards):sub&&left>1?custSplit(r.cards,L=>build(L,li+1,left-1),sc,K==='sel'):build(r.cards,li+1,left-1)}))};
     const KP=K==='kkp'||K==='kkp2';
     const twoSides=K==='sel'&&(()=>{const rows=lbMindRows(K,cards,lv[0],'');const sd=rows.map(r=>lbSelSide(r.cards));return sd.includes('L')&&sd.includes('R')})();
     const src={kind:K,depth:KP&&!st.depth?lv.length:st.depth,title:T[0],file:T[2],

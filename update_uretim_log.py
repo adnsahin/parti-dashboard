@@ -172,6 +172,13 @@ def passed_now(g, cat):
     return MATCH[cat](g.get("lastStage")) and moved_on(g, cat)
 
 
+def hefa_altbez(g):
+    """HEFA LAMINASYON altbez partileri ERP'de KALITE KONTROL asamasinda gorunse de KK ekibinin isi degil: KK kaydina girmez."""
+    f = str(g.get("firma") or "").upper().replace("İ", "I")
+    t = (str(g.get("customer") or "") + " " + str(g.get("siparis") or "") + " " + str(g.get("lastStage") or "") + " " + str(g.get("flow") or "") + " " + f).upper().replace(" ", "")
+    return "HEFA" in f and "LAM" in f and "ALTBEZ" in t
+
+
 def info_of(g):
     return {"firma": str(g.get("firma") or "").strip(), "kumas": str(g.get("fabric") or "").strip(),
             "recete": str(g.get("recipe") or "").strip(), "siparis": str(g.get("customer") or "").strip()}
@@ -244,6 +251,8 @@ def main():
     for cat in CATS:
         gelen, gecen = cat + "Gelen", cat + "Gecen"
         for parti, gs in by_parti.items():
+            if cat == "kk" and any(hefa_altbez(g) for g in gs):
+                continue
             pe = prev.get(parti) or {}
             before = "at" if cat in (pe.get("at") or {}) else "done" if cat in (pe.get("done") or []) else None
             here = [g for g in gs if at_stage(g, cat)]
@@ -278,7 +287,7 @@ def main():
                         added += add(gelen, parti, now, kg, "", info_of(g), True)
         if cat == "kk":
             for parti, pe in prev.items():
-                if parti not in by_parti and cat in (pe.get("at") or {}) and not seen(gecen, parti, now, 24):
+                if parti not in by_parti and cat in (pe.get("at") or {}) and not hefa_altbez(pe.get("i") or {}) and not seen(gecen, parti, now, 24):
                     added += add(gecen, parti, now, pe["at"][cat], "listeden çıktı", pe.get("i") or {}, True)
 
     keep = sorted(days)[-KEEP_SHIFTS:]

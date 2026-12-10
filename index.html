@@ -4428,6 +4428,7 @@ function hmA4Layout(root,cols,mode){
         const W=x-2.2;root.x=(W-root.w)/2;root.y=-root.h-1.6;root.busY=-0.8;
     }else{
     if(two&&kids.length===2&&root.fixedSides){L=[kids[0]];R=[kids[1]]}   // KK günlük: solda bekleyen, sağda geçen
+    else if(two&&kids.some(c=>c.sideHint==='L')&&kids.some(c=>c.sideHint==='R')){L=kids.filter(c=>c.sideHint==='L');R=kids.filter(c=>c.sideHint!=='L')}   // Seçilenler: solda KK ve öncesi, sağda KK sonrası
     else if(two&&kids.length>1){let hl=0,hr=0;kids.map((c,i)=>({c,i})).sort((a,b)=>b.c.sh-a.c.sh).forEach(o=>{if(hr<=hl){R.push(o);hr+=o.c.sh+HM_A4_GB}else{L.push(o);hl+=o.c.sh+HM_A4_GB}});
         L=L.sort((a,b)=>a.i-b.i).map(o=>o.c);R=R.sort((a,b)=>a.i-b.i).map(o=>o.c)}
     else{R=kids.slice();root.x=0}
@@ -5104,7 +5105,7 @@ function liveFirmaShort(k){
     const f=upShortCompany(String(k.firma||'').split('|')[0]);
     return f||String(k.line1||'').split(' / ')[0]||'-';
 }
-function liveKkCards(){return getAllCards().filter(liveIsFinalKk).sort(newestFirstCompare)}
+function liveKkCards(){return getAllCards().filter(k=>liveIsFinalKk(k)&&!kkHefaAltbez(k)).sort(newestFirstCompare)}   // HEFA LAMİNASYON altbez KK işi sayılmaz
 function liveSarimGroups(){
     const all=getAllCards().filter(k=>isCurrentlyStage(k,'SARIM1'));
     const groups=LIVE_SARIM_TARGETS.map(name=>({name,cards:[]})),other=[];
@@ -5153,7 +5154,7 @@ function liveProdLogCapture(){
     getAllCards().forEach(k=>{
         const pn=String(k.parti||'').trim();if(!pn||!liveTodayInWindow(k))return;
         const info={kg:num(k.kilo),ts:Date.now(),line1:k.line1||k.firma||''};
-        const kkNow=liveIsFinalKk(k),kkDone=liveIsAfterFinalKk(k),srNow=isCurrentlyStage(k,'SARIM1'),srDone=isAfterStage(k,'SARIM1');
+        const hx=kkHefaAltbez(k),kkNow=!hx&&liveIsFinalKk(k),kkDone=!hx&&liveIsAfterFinalKk(k),srNow=isCurrentlyStage(k,'SARIM1'),srDone=isAfterStage(k,'SARIM1');
         const sr2Now=isCurrentlyStage(k,'SARIM2'),sr2Done=isAfterStage(k,'SARIM2');
         if((kkNow||kkDone)&&!log.kkArrived[pn]){log.kkArrived[pn]=info;changed=true}
         if(kkDone&&!log.kkPassed[pn]){log.kkPassed[pn]=info;changed=true}
@@ -5208,7 +5209,8 @@ function uretimLogRefresh(onChange){
 function uretimLogParseTs(t){const m=String(t||'').match(/^(\d{4})-(\d\d)-(\d\d)T(\d\d):(\d\d)/);return m?new Date(+m[1],+m[2]-1,+m[3],+m[4],+m[5]).getTime():0}
 function uretimLogEntries(day,catKey){
     const b=(URETIM_LOG&&URETIM_LOG.days&&URETIM_LOG.days[day]&&URETIM_LOG.days[day][catKey])||{},info=(URETIM_LOG&&URETIM_LOG.partiler)||{},out={};
-    Object.keys(b).forEach(pn=>{const r=b[pn],i=info[pn]||{};out[pn]={kg:num(r.kg),ts:uretimLogParseTs(r.t),est:!!r.e,a:r.a||'',line1:i.firma||'',kumas:i.kumas||'',recete:i.recete||'',siparis:i.siparis||''}});
+    const kkCat=/^kk/i.test(catKey);
+    Object.keys(b).forEach(pn=>{const r=b[pn],i=info[pn]||{};if(kkCat&&kkHefaAltbez({firma:i.firma,musteri_siparis:i.siparis}))return;out[pn]={kg:num(r.kg),ts:uretimLogParseTs(r.t),est:!!r.e,a:r.a||'',line1:i.firma||'',kumas:i.kumas||'',recete:i.recete||'',siparis:i.siparis||''}});
     return out;
 }
 function uretimLogFresh(){const t=URETIM_LOG&&uretimLogParseTs(URETIM_LOG.snapshotAt);return!!t&&Date.now()-t<45*60000}
@@ -5906,6 +5908,8 @@ function cardNextShown(k){const n=k.bir_sonraki||k.sonraki_asama||'';if(n)return
 function cardNextText(k){return cardNextShown(k).name}
 // etiketli satırlar için: ad + akıştan bulunduysa küçük not
 function cardNextHtml(k,empty){const x=cardNextShown(k);return esc(x.name||empty)+(x.flow?' <small style="font-weight:500;opacity:.7" title="Veride sonraki aşama boş; üretim sırasından bulundu">(akıştan)</small>':'')}
+// HEFA LAMİNASYON altbez partileri ERP'de KALİTE KONTROL aşamasında görünse de KK ekibinin işi değil: KK üzerinde sayılmaz
+function kkHefaAltbez(k){const f=String(k.firma||k.line1||'').toLocaleUpperCase('tr-TR');return /HEFA\s*LAM/.test(f)&&/ALT\s*BEZ/.test((String(k.musteri_siparis||'')+' '+String(k.son_asama||'')+' '+String(k.uretim_asamalari||'')+' '+f).toLocaleUpperCase('tr-TR'))}
 function swKkComingFinal(k){
     if(isCurrentlyStage(k,'KK')||!stageEquals(cardNextStage(k),'KK'))return false;
     const parts=flowParts(k),cur=cardCurrentStage(k),kks=[];
@@ -5917,7 +5921,7 @@ function swKkComingFinal(k){
     return swKkFinalAt(parts,cand.length?cand[cand.length-1]:kks[kks.length-1]);
 }
 const SW_ROWS=[
-    {key:'kk',name:'Kalite Kontrol',icon:'🔵',color:'#42A5F5',is:k=>liveIsFinalKk(k),coming:k=>swKkComingFinal(k),next:n=>stageEquals(n,'KK'),log:'kkPassed',arr:'kkArrived',
+    {key:'kk',name:'Kalite Kontrol',icon:'🔵',color:'#42A5F5',is:k=>liveIsFinalKk(k)&&!kkHefaAltbez(k),coming:k=>swKkComingFinal(k)&&!kkHefaAltbez(k),next:n=>stageEquals(n,'KK'),log:'kkPassed',arr:'kkArrived',
         gel:'Kalite Kontrole Gelecek',on:'Kalite Kontrol Üzerindekiler',prod:'Kalite Kontrol Üretimi'},
     {key:'sr1',name:'Sarım1',icon:'🟣',color:'#B39DDB',is:k=>isCurrentlyStage(k,'SARIM1'),coming:k=>!isCurrentlyStage(k,'SARIM1')&&stageEquals(cardNextStage(k),'SARIM1'),next:n=>stageEquals(n,'SARIM1'),log:'sarimPassed',arr:'sarimArrived',
         gel:'Sarım1\'e Gelecek',on:'Sarım1 Üzerindekiler',prod:'Sarım1 Üretimi'},
@@ -6398,6 +6402,14 @@ function lbMindCards(K){
     return[];
 }
 function lbSelMindCards(){return lbMindCards('sel')}
+function lbAfterKk(k){
+    try{if(liveIsFinalKk(k))return false}catch(e){}
+    const r=cardFlowIdx(k);
+    if(r.idx<0){const st=normalizeStageName(k._asama||k.asama);return /F[İI]Z[İI]KSEL|FZK|SEVK/.test(st)}
+    let last=-1;r.parts.forEach((p,i)=>{if(stageEquals(p,'KK'))last=i});
+    return last>=0&&r.idx>last;
+}
+function lbSelSide(cs){const n=cs.filter(lbAfterKk).length;return n*2>cs.length?'R':'L'}
 // bir seviyede gruplama; sıralama: makine K1→D3 (yoksa sonda), makinenin altındaki partiler sıra numarasıyla; sıralı
 // seviyeler (geçtiği aşama, tamir yaşı) kendi sırasıyla, saat dilimi saate göre, diğerleri kg'a göre
 function lbMindRows(K,cs,key,parentKey){
@@ -6420,9 +6432,11 @@ function lbMindSrc(K,cards){
         const sc=heatmapColorScale('kg',Math.max(...rows.map(r=>r.value))||1);
         const sub=lv[li]==='firma'&&lv.indexOf('musteri')<0;
         const lok=!!lbMindDim(K,lv[li]).longOk;
-        return rows.map(r=>({longOk:lok,name:r.name,count:r.count,kg:r.kg,heat:lv[li]==='makine'?(LB_MACH_C[r.name]||'#78909C'):lv[li]==='kat'?srKatColor(r.name):sc(r.value),mk:K==='sel'?hmA4Marks(r.cards):null,children:sub&&left>1?custSplit(r.cards,L=>build(L,li+1,left-1),sc,K==='sel'):build(r.cards,li+1,left-1)}))};
+        return rows.map(r=>({sideHint:K==='sel'&&li===0?lbSelSide(r.cards):undefined,longOk:lok,name:r.name,count:r.count,kg:r.kg,heat:lv[li]==='makine'?(LB_MACH_C[r.name]||'#78909C'):lv[li]==='kat'?srKatColor(r.name):sc(r.value),mk:K==='sel'?hmA4Marks(r.cards):null,children:sub&&left>1?custSplit(r.cards,L=>build(L,li+1,left-1),sc,K==='sel'):build(r.cards,li+1,left-1)}))};
     const KP=K==='kkp'||K==='kkp2';
+    const twoSides=K==='sel'&&(()=>{const rows=lbMindRows(K,cards,lv[0],'');const sd=rows.map(r=>lbSelSide(r.cards));return sd.includes('L')&&sd.includes('R')})();
     const src={kind:K,depth:KP&&!st.depth?lv.length:st.depth,title:T[0],file:T[2],
+        get modes(){return twoSides&&hmA4.side==='auto'?['two']:undefined},
         tree:d=>({name:T[1],count:cards.length,kg:kgOf(cards),heat:'#546E7A',isAll:true,children:build(cards,0,d)}),
         maxDepth:()=>lv.length,
         setDepth:v=>{st.depth=v;src.depth=v;lbMindSave(K)},
@@ -6488,7 +6502,7 @@ function custSplit(L,inner,sc,isWait){
 function kalanTxt(h){const f=v=>v.toLocaleString('tr-TR',{maximumFractionDigits:1}),day=LB_WORK_E-LB_WORK_S;return h>day?f(h)+' mesai sa (≈ '+f(h/day)+' gün)':f(h)+' sa'}
 function shiftWorkHours(){const{start}=todayShiftWindow(),s0=start.getTime(),end=Math.min(Date.now(),s0+(LB_WORK_E-LB_WORK_S)*3600000);return Math.max(0.25,(end-s0)/3600000)}
 function kkDailyCards(){
-    const wait=getAllCards().filter(k=>{try{return liveIsFinalKk(k)}catch(e){return false}});
+    const wait=getAllCards().filter(k=>{try{return liveIsFinalKk(k)&&!kkHefaAltbez(k)}catch(e){return false}});
     const o=(liveProdStats().log||{}).kkPassed||{};
     const passed=Object.keys(o).map(pn=>{const e=o[pn];return lbTvCard(pn,{kg:e.kg,firma:e.line1,siparis:e.siparis,extra:{_mTs:e.ts||0,_mEst:!!e.est,_mGidis:e.a||'',_kumas:e.kumas||'',_recete:e.recete||''}})});
     let coming=0;try{coming=getAllCards().filter(k=>swKkComingFinal(k)).length}catch(e){}
@@ -6671,6 +6685,8 @@ function lbSecMenu(id,title){
         +b('lbNoteOpen(lbBulkReg['+id+'])','📝 Toplu not','#F9A825')
         +b('lbSecRemove('+id+')','☐ Hepsini seçimden çıkar','#C62828')
         +b('hmCardPopupClose();lbSelShare(lbBulkReg['+id+'])','📱 Bu grubu paylaş','#2E7D32')
+        +b('hmCardPopupClose();lbPngParts(lbBulkReg['+id+'])','🖼️ Bu grubu PNG','#AD1457')
+        +b('hmCardPopupClose();lbPngParts(lbBulkReg['+id+'],&quot;share&quot;)','📱 Bu grubu PNG paylaş','#6A1B9A')
         +b('hmCardPopupClose();lbSelExcel(lbBulkReg['+id+'])','📊 Bu grubu Excel\'e aktar','#1565C0')
         +'</div><div class="lb-gl-note">'+esc(parts.map(p=>p.replace(/^\s*\(\d{4}\)\s*/,'')).join(', '))+'</div></div>');
 }
@@ -7102,7 +7118,8 @@ function lbPngBarHtml(){
 }
 function lbPngPickAll(){const el=document.getElementById('liveBoard');if(!el||!lbPngPick)return;lbPngPickSet([...new Set([...el.querySelectorAll('.lb-t')].map(t=>(t.dataset.k||'').split('|')[1]).filter(Boolean))],true)}
 function lbPngPickClear(){if(lbPngPick){lbPngPick.clear();lbPngPickPaint()}}
-function lbPngPickExport(mode){
+function lbPngParts(parts,mode,title){const s0=lbPngPick;lbPngPick=new Set(parts||[]);try{lbPngPickExport(mode,title)}finally{lbPngPick=s0}}
+function lbPngPickExport(mode,title){
     if(!lbPngPick||!lbPngPick.size)return;
     // ekrandaki kutu sırasıyla (soldan sağa, yukarıdan aşağıya)
     const el=document.getElementById('liveBoard'),order=[];if(el)el.querySelectorAll('.lb-t').forEach(t=>{const p=(t.dataset.k||'').split('|')[1];if(lbPngPick.has(p)&&!order.includes(p))order.push(p)});
@@ -7114,7 +7131,7 @@ function lbPngPickExport(mode){
     const lb=document.getElementById('liveBoard'),fs=lb?parseFloat(getComputedStyle(lb).fontSize)||14:14;
     const host=document.createElement('div');host.className='lb-pngcards';host.style.cssText='position:fixed;left:-30000px;top:0;font-size:'+Math.max(13,Math.min(18,fs))+'px;width:'+Math.min(1500,Math.max(320,window.innerWidth-24))+'px';
     host.innerHTML='<div class="lb-cg">'+cs.map(k=>'<div class="lb-card">'+lbCardBodyHtml(k,sec(k))+'</div>').join('')+'</div>';document.body.appendChild(host);
-    cardPngExport(host.querySelectorAll('.lb-card'),'Seçilen partiler','secilen_partiler',mode).finally(()=>host.remove());
+    cardPngExport(host.querySelectorAll('.lb-card'),title||'Seçilen partiler','secilen_partiler',mode).finally(()=>host.remove());
 }
 (function(){const st=document.createElement('style');st.textContent='.lb-t.pngp{box-shadow:inset 0 0 0 4px #FF4081,0 0 0 2px #FF4081!important;background-image:linear-gradient(rgba(255,64,129,.38),rgba(255,64,129,.38))!important;z-index:3}.lb-t.pngp::after{content:"✓";position:absolute;right:3px;top:2px;width:18px;height:18px;border-radius:50%;background:#FF4081;color:#fff;font-size:13px;font-weight:900;line-height:18px;text-align:center;box-shadow:0 1px 3px rgba(0,0,0,.5)}'
  +'.lb-pngbar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:10030;display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:center;background:rgba(20,16,50,.97);border:2px solid #FF4081;border-radius:14px;padding:8px 12px;color:#fff;box-shadow:0 10px 30px rgba(0,0,0,.6);max-width:calc(100vw - 20px)}'
@@ -7362,7 +7379,7 @@ function lbSelBarInner(){
             +'<button type="button" onclick="lbSelClear()">🗑<span class="lb-bt"> Temizle</span></button>';
         return '<b class="lb-sel-t">☑ Seçilen partiler</b><span class="lb-sel-n">'+(n-gone.length)+' parti • '+lbShortKg(kg)+' kg</span>'
             +(lbSelMode?'<span class="lb-sel-h">kutuya tıkla: seçimden çıkar</span>':'')+find+lbOcrBtn()+lbSelCardBtn()
-            +'<button type="button" class="lb-pngpk'+(lbPngPick?' on':'')+'" onclick="lbPngPickToggle()" title="PNG: kutulara dokunarak birden çok parti işaretle, flash kartlarını PNG olarak indir / paylaş">🖼️<span class="lb-bt"> '+(lbPngPick?'PNG seçimi açık':'PNG seç')+'</span></button>'
+            +'<button type="button" class="lb-pngpk'+(lbPngPick?' on':'')+'" onclick="lbPngPickToggle()" title="PNG: kutulara dokunarak birden çok parti işaretle, kartlarını PNG olarak indir / paylaş">🖼️ '+(lbPngPick?'PNG ✓':'PNG')+'<span class="lb-bt">'+(lbPngPick?' seçimi açık':' seç')+'</span></button>'
             +'<button type="button" class="'+(lbSelMode?'on':'')+'" onclick="lbSelModeSet()">'+(lbSelMode?'✓<span class="lb-bt"> Bitti</span>':'☑<span class="lb-bt"> Düzenle</span>')+'</button>'
             +'<button type="button" class="lb-fmb" onclick="lbFocusModeSet(true)" title="Odak modu: üstteki bütün çubukları gizle, kartlar tam ekran (çıkmak için sağ üstteki ⤡ ya da Esc)">⤢<span class="lb-bt"> Odak</span></button>'
             +'<span class="lb-sp"></span>'
@@ -7454,12 +7471,12 @@ let boyaGelSel=mapLoadPref('boyaGel9',v=>['all','kk','sr1','sr2'].includes(v),'a
 function boyaGelIsBoya(k){return /BOYA/.test(normalizeStageName(k._asama||k.asama))}
 function boyaGelHas(k,key){const T=LB_ETA_TGT.find(t=>t.key===key);if(!T)return false;const r=cardFlowIdx(k);if(r.idx<0)return false;for(let j=r.idx+1;j<r.parts.length;j++)if(T.is(r.parts[j]))return true;return false}
 // panoda (🎨 görünümü) bir aşama satırına düşecek partiler: boyamada olup akışının devamında o aşama olanlar
-function boyaGelFilter(R){return k=>boyaGelIsBoya(k)&&boyaGelHas(k,R.key)}
+function boyaGelFilter(R){return k=>boyaGelIsBoya(k)&&boyaGelHas(k,R.key)&&!(R.key==='kk'&&kkHefaAltbez(k))}
 function boyaGelBoard(){if(typeof lbVisible==='function'&&!lbVisible())lbOpen();const m=document.querySelector('#hmCardModal.show,.hm-modal.show');try{if(typeof hmCardPopupClose==='function')hmCardPopupClose()}catch(e){}if(lbView!=='b')lbSetView('b')}
 function boyaGelData(){
     const cards=getAllCards().filter(boyaGelIsBoya),cols=LB_ETA_TGT.map(T=>({T,rows:[]}));let none=0;
     cards.forEach(k=>{const r=cardFlowIdx(k);let hit=false;
-        if(r.idx>=0)cols.forEach(c=>{for(let j=r.idx+1;j<r.parts.length;j++)if(c.T.is(r.parts[j])){c.rows.push({k,steps:j-r.idx,via:r.parts.slice(r.idx+1,j),w:lbWaitH(k)});hit=true;break}});
+        if(r.idx>=0)cols.forEach(c=>{if(c.T.key==='kk'&&kkHefaAltbez(k))return;for(let j=r.idx+1;j<r.parts.length;j++)if(c.T.is(r.parts[j])){c.rows.push({k,steps:j-r.idx,via:r.parts.slice(r.idx+1,j),w:lbWaitH(k)});hit=true;break}});
         if(!hit)none++});
     cols.forEach(c=>{c.rows.sort((a,b)=>a.steps-b.steps||(b.w||0)-(a.w||0));c.kg=c.rows.reduce((s,x)=>s+num(x.k.kilo),0)});
     return{cards,cols,none,kg:cards.reduce((s,k)=>s+num(k.kilo),0)};
